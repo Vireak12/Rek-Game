@@ -1,5 +1,5 @@
 export type Player = "red" | "blue";
-export type PieceKind = "king" | "soldier";
+export type PieceKind = "king" | "soldier" | "horse";
 export type Position = { row: number; col: number };
 export type Piece = { id: string; owner: Player; kind: PieceKind };
 export type Board = (Piece | null)[][];
@@ -36,8 +36,8 @@ export function createInitialBoard(): Board {
         kind: "soldier",
       };
     }
-    board[2][col] = { id: `blue-front-${col}`, owner: "blue", kind: "soldier" };
-    board[5][col] = { id: `red-front-${col}`, owner: "red", kind: "soldier" };
+    board[2][col] = { id: `blue-front-${col}`, owner: "blue", kind: "horse" };
+    board[5][col] = { id: `red-front-${col}`, owner: "red", kind: "horse" };
   }
   board[1][7] = { id: "blue-king", owner: "blue", kind: "king" };
   board[6][0] = { id: "red-king", owner: "red", kind: "king" };

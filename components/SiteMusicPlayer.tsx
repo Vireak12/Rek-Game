@@ -8,7 +8,7 @@ const preferenceEvent = "rek-music-preference-change";
 
 export default function SiteMusicPlayer() {
   const { t } = useLanguage();
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, setEnabled] = useState(false);
   const [initialized, setInitialized] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [error, setError] = useState("");
@@ -17,7 +17,7 @@ export default function SiteMusicPlayer() {
   useEffect(() => {
     function syncPreference() {
       try {
-        setEnabled(localStorage.getItem(preferenceKey) !== "false");
+        setEnabled(localStorage.getItem(preferenceKey) === "true");
         setError("");
       } catch {
         setEnabled(true);

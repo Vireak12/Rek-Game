@@ -50,7 +50,7 @@ function isSavedGame(value: unknown): value is SavedGame {
         typeof piece === "object" && piece !== null &&
         "id" in piece && typeof piece.id === "string" &&
         "owner" in piece && (piece.owner === "red" || piece.owner === "blue") &&
-        "kind" in piece && (piece.kind === "king" || piece.kind === "soldier")
+        "kind" in piece && (piece.kind === "king" || piece.kind === "soldier" || piece.kind === "horse")
       )
     )) ||
     !("turn" in value) || (value.turn !== "red" && value.turn !== "blue") ||
@@ -433,13 +433,13 @@ export default function RekBoard({ mode }: { mode: GameMode }) {
                   type="button"
                   role="gridcell"
                   data-board-pos={`${rowIndex}-${colIndex}`}
-                  aria-label={`${t("rowLabel")} ${rowIndex + 1} ${t("colLabel")} ${colIndex + 1}${piece ? ` ${piece.kind === "king" ? t("pieceKing") : t("pieceSoldier")} ${piece.owner === "red" ? t("redColor") : t("blueColor")}` : ""}`}
+                  aria-label={`${t("rowLabel")} ${rowIndex + 1} ${t("colLabel")} ${colIndex + 1}${piece ? ` ${piece.kind === "king" ? t("pieceKing") : piece.kind === "horse" ? t("pieceHorse") : t("pieceSoldier")} ${piece.owner === "red" ? t("redColor") : t("blueColor")}` : ""}`}
                   key={`${rowIndex}-${colIndex}`}
                   className={`square ${(rowIndex + colIndex) % 2 ? "shade" : ""}${isSelected ? " selected" : ""}${canMove ? " valid-move" : ""}${animatedMove?.from.row === rowIndex && animatedMove?.from.col === colIndex ? " move-source" : ""}${animatedMove?.to.row === rowIndex && animatedMove?.to.col === colIndex ? " move-destination" : ""}`}
                   onClick={() => handleSquareClick(rowIndex, colIndex)}
                   disabled={Boolean(winner) || (mode === "ai" && turn === "blue")}
                 >
-                  {piece && <PieceToken piece={piece} kingText={t("pieceKing")} soldierText={t("pieceSoldier")} />}
+                  {piece && <PieceToken piece={piece} kingText={t("pieceKing")} soldierText={t("pieceSoldier")} horseText={t("pieceHorse")} />}
                   {canMove && !piece && <span className="move-dot" />}
                   {rowIndex === 7 && <span className="coord coord-bottom">{String.fromCharCode(65 + colIndex)}</span>}
                   {colIndex === 0 && <span className="coord coord-left">{8 - rowIndex}</span>}
@@ -604,15 +604,17 @@ function PieceToken({
   piece,
   kingText,
   soldierText,
+  horseText,
 }: {
   piece: Piece;
   kingText: string;
   soldierText: string;
+  horseText: string;
 }) {
   return (
     <span className={`piece ${piece.owner} ${piece.kind}`}>
       <PieceArtwork owner={piece.owner} kind={piece.kind} />
-      <span className="sr-only">{piece.kind === "king" ? kingText : soldierText}</span>
+      <span className="sr-only">{piece.kind === "king" ? kingText : piece.kind === "horse" ? horseText : soldierText}</span>
     </span>
   );
 }
